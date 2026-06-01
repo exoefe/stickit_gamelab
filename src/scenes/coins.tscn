@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://hcj4y4sq6gfn"]
+
+[ext_resource type="PackedScene" uid="uid://cijr2xwn3jjjc" path="res://src/assets/model/Coin Piles.glb" id="1_3gj04"]
+
+[node name="Root Scene" unique_id=2051368311 instance=ExtResource("1_3gj04")]

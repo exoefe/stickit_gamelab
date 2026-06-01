@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bpwsq3pbbwedf"]
+
+[ext_resource type="Script" uid="uid://vrx0exngsjuv" path="res://src/scripts/character_skin.gd" id="1_yjxx2"]
+[ext_resource type="PackedScene" uid="uid://16iu10wxub40" path="res://src/assets/model/sophia.glb" id="2_cimn3"]
+
+[node name="CharacterSkin" type="Node3D" unique_id=1319569192]
+script = ExtResource("1_yjxx2")
+
+[node name="sophia" parent="." unique_id=1341005660 instance=ExtResource("2_cimn3")]

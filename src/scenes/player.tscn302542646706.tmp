@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dj86cv84newfe"]
+
+[ext_resource type="Script" uid="uid://fiyk782pb0a5" path="res://src/scripts/player.gd" id="1_ll4iq"]
+[ext_resource type="PackedScene" uid="uid://bpwsq3pbbwedf" path="res://src/scenes/character_skin.tscn" id="2_v4rts"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l2v1k"]
+radius = 0.4
+height = 1.75
+
+[node name="Player" type="CharacterBody3D" unique_id=288001473]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_ll4iq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1063069965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_l2v1k")
+
+[node name="CharacterSkin" parent="." unique_id=1605488199 instance=ExtResource("2_v4rts")]
+unique_name_in_owner = true

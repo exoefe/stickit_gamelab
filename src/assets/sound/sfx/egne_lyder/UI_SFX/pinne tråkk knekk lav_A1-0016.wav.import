@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bf007esj2wkmd"
+path="res://.godot/imported/pinne tråkk knekk lav_A1-0016.wav-54b760c23fc83c8c172e148a64d68a70.sample"
+
+[deps]
+
+source_file="res://src/assets/sound/sfx/egne_lyder/UI_SFX/pinne tråkk knekk lav_A1-0016.wav"
+dest_files=["res://.godot/imported/pinne tråkk knekk lav_A1-0016.wav-54b760c23fc83c8c172e148a64d68a70.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

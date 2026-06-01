@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://i1u7mlj0yeoj"]
+
+[ext_resource type="Script" uid="uid://c1lxg8yqv4thq" path="res://src/scripts/main.gd" id="1_32aa5"]
+[ext_resource type="PackedScene" uid="uid://dj86cv84newfe" path="res://src/scenes/player.tscn" id="1_rr2wm"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_24j03"]
+[ext_resource type="PackedScene" uid="uid://drb3lq5aju2rb" path="res://src/scenes/ui.tscn" id="3_32aa5"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_p1ia5"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_kbdt0"]
+[ext_resource type="PackedScene" uid="uid://rl7n26totwan" path="res://src/scenes/big_platform.tscn" id="5_dbro3"]
+[ext_resource type="PackedScene" uid="uid://bmvouljqbgye0" path="res://src/scenes/platform.tscn" id="5_o81g6"]
+[ext_resource type="Script" uid="uid://cm2vwhxaotjrc" path="res://src/scripts/platform.gd" id="6_2lg1k"]
+[ext_resource type="Shader" uid="uid://c2775wbmuru0o" path="res://src/shaders/toonwater.gdshader" id="6_24j03"]
+[ext_resource type="PackedScene" uid="uid://bmv7ebdflcpug" path="res://src/scenes/duck.tscn" id="8_5lsyw"]
+[ext_resource type="PackedScene" uid="uid://djjel26n2qqkb" path="res://src/scenes/pickup_item.tscn" id="12_p1ia5"]
+
+[sub_resource type="Resource" id="Resource_4rjby"]
+script = ExtResource("4_kbdt0")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24j03"]
+size = Vector3(29, 1, 30)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p1ia5"]
+render_priority = 0
+shader = ExtResource("6_24j03")
+shader_parameter/WATER_COL = Color(0.04, 0.38, 0.88, 1)
+shader_parameter/WATER2_COL = Color(0.04, 0.35, 0.78, 1)
+shader_parameter/FOAM_COL = Color(0.8125, 0.9609, 0.9648, 1)
+shader_parameter/distortion_speed = 2.0
+shader_parameter/tile = Vector2(10, 10)
+shader_parameter/wave_speed = 1.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_24j03"]
+material = SubResource("ShaderMaterial_p1ia5")
+size = Vector2(30, 30)
+
+[node name="Main" type="Node3D" unique_id=1228062190]
+script = ExtResource("1_32aa5")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=628310424]
+physics_interpolation_mode = 1
+transform = Transform3D(-0.65603924, 0.53365123, -0.53365034, 0, 0.7070947, 0.7070936, 0.75468695, 0.46389586, -0.46389508, -4.99702, 8.85534, -5.61996)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1734961683]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("2_24j03")
+
+[node name="IsoFramedCam" type="Node3D" parent="." unique_id=1093711382 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(-0.65603924, 0.53365123, -0.53365034, 0, 0.7070947, 0.7070936, 0.75468695, 0.46389586, -0.46389508, -4.99702, 8.85534, -5.61996)
+top_level = true
+script = ExtResource("3_p1ia5")
+priority = 10
+follow_mode = 2
+follow_target = NodePath("../Player")
+tween_resource = SubResource("Resource_4rjby")
+follow_offset = Vector3(-5, 7, -4)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+
+[node name="Player" parent="." unique_id=288001473 instance=ExtResource("1_rr2wm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00298023, 1.85534, -1.61996)
+acceleration = 50.0
+
+[node name="Water" type="StaticBody3D" parent="." unique_id=1868156993]
+
+[node name="WaterTrigger" type="Area3D" parent="Water" unique_id=132777021]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Water/WaterTrigger" unique_id=766284248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.275, 12)
+shape = SubResource("BoxShape3D_24j03")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Water" unique_id=967940021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.16)
+mesh = SubResource("PlaneMesh_24j03")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=281934385]
+transform = Transform3D(0.8451851, 0.19411425, -0.4979778, 0.53349376, -0.24999991, 0.8080127, 0.03235236, -0.9485883, -0.31485492, -14, 11, -4)
+shadow_enabled = true
+
+[node name="UI" parent="." unique_id=1861653587 instance=ExtResource("3_32aa5")]
+
+[node name="Big Platform" parent="." unique_id=1846687787 groups=["stick_interactable"] instance=ExtResource("5_dbro3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 23.066)
+script = ExtResource("6_2lg1k")
+
+[node name="Big Platform2" parent="." unique_id=848916281 groups=["stick_interactable"] instance=ExtResource("5_dbro3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
+script = ExtResource("6_2lg1k")
+
+[node name="SmallPlatoform2" parent="." unique_id=144691944 instance=ExtResource("5_o81g6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.79519, 0.619568, 3.86263)
+
+[node name="SmallPlatoform3" parent="." unique_id=1214321427 instance=ExtResource("5_o81g6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00347233, 0.619568, 7.68591)
+
+[node name="SmallPlatoform4" parent="." unique_id=1746244652 instance=ExtResource("5_o81g6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15277, 0.619568, 12.4075)
+
+[node name="SmallPlatoform5" parent="." unique_id=604135167 instance=ExtResource("5_o81g6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00347233, 0.619568, 15.8829)
+
+[node name="Duck" parent="." unique_id=837433924 instance=ExtResource("8_5lsyw")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.0865002, 1, 23.9295)
+
+[node name="PickupItem2" parent="." unique_id=1533327563 instance=ExtResource("12_p1ia5")]
+transform = Transform3D(0.675, 0, 0, 0, 0.675, 0, 0, 0, 0.675, -7, 3, 8.3)
+
+[node name="SmallPlatoform6" parent="." unique_id=1943286483 instance=ExtResource("5_o81g6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00347233, 0.619568, 1.71778)
+
+[node name="Big Platform3" parent="." unique_id=910522538 instance=ExtResource("5_dbro3")]
+transform = Transform3D(7.853, 0, 0, 0, 1, 0, 0, 0, 10.443, 0.4000001, -1, 12.5)
+script = ExtResource("6_2lg1k")
+
+[node name="Big Platform4" parent="." unique_id=882973848 groups=["stick_interactable"] instance=ExtResource("5_dbro3")]
+transform = Transform3D(1.1171727, 0, 0.5, 0, 1, 0, -0.645, 0, 0.8660254, -7, 1, 9)
+script = ExtResource("6_2lg1k")
+
+[node name="Big Platform5" parent="." unique_id=189772028 instance=ExtResource("5_dbro3")]
+transform = Transform3D(7.303, 0, 0, 0, 1, 0, 0, 0, 3.453, -0.05, 0, -7.5)
+script = ExtResource("6_2lg1k")

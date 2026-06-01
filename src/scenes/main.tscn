@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://i1u7mlj0yeoj"]
+
+[ext_resource type="Script" uid="uid://c1lxg8yqv4thq" path="res://src/scripts/main.gd" id="1_32aa5"]
+[ext_resource type="PackedScene" uid="uid://dj86cv84newfe" path="res://src/scenes/player.tscn" id="1_rr2wm"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_24j03"]
+[ext_resource type="PackedScene" uid="uid://drb3lq5aju2rb" path="res://src/scenes/ui.tscn" id="3_32aa5"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_p1ia5"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_kbdt0"]
+[ext_resource type="PackedScene" uid="uid://djjel26n2qqkb" path="res://src/scenes/pickup_item.tscn" id="12_p1ia5"]
+[ext_resource type="PackedScene" uid="uid://d1gqqtr0w8244" path="res://src/scenes/overworld_baked.tscn" id="13_kbdt0"]
+
+[sub_resource type="Resource" id="Resource_4rjby"]
+script = ExtResource("4_kbdt0")
+
+[node name="Main" type="Node3D" unique_id=1228062190]
+script = ExtResource("1_32aa5")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=628310424]
+physics_interpolation_mode = 1
+transform = Transform3D(-0.65603924, 0.53365123, -0.53365034, 0, 0.7070947, 0.7070936, 0.75468695, 0.46389586, -0.46389508, -23.99702, 7.85534, -66.619965)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1734961683]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("2_24j03")
+
+[node name="IsoFramedCam" type="Node3D" parent="." unique_id=1093711382 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(-0.65603924, 0.53365123, -0.53365034, 0, 0.7070947, 0.7070936, 0.75468695, 0.46389586, -0.46389508, -23.99702, 7.85534, -66.619965)
+top_level = true
+script = ExtResource("3_p1ia5")
+priority = 10
+follow_mode = 2
+follow_target = NodePath("../Player")
+tween_resource = SubResource("Resource_4rjby")
+follow_offset = Vector3(-5, 7, -4)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+
+[node name="Player" parent="." unique_id=288001473 instance=ExtResource("1_rr2wm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.99702, 0.85534, -62.619965)
+acceleration = 50.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=281934385]
+transform = Transform3D(0.8451851, 0.19411425, -0.4979778, 0.53349376, -0.24999991, 0.8080127, 0.03235236, -0.9485883, -0.31485492, -14, 11, -4)
+shadow_enabled = true
+
+[node name="UI" parent="." unique_id=1861653587 instance=ExtResource("3_32aa5")]
+
+[node name="PickupItem2" parent="." unique_id=1533327563 instance=ExtResource("12_p1ia5")]
+transform = Transform3D(0.58456707, 0, -0.33749998, 0, 0.67499995, 0, 0.33749998, 0, 0.58456707, -13.9, -1, -13.000001)
+
+[node name="PickupItem3" parent="." unique_id=990896976 instance=ExtResource("12_p1ia5")]
+transform = Transform3D(0.675, 0, 0, 0, 0.675, 0, 0, 0, 0.675, -30, 21, 54.300003)
+
+[node name="PickupItem4" parent="." unique_id=743823479 instance=ExtResource("12_p1ia5")]
+transform = Transform3D(0.675, 0, 0, 0, 0.675, 0, 0, 0, 0.675, -35.9, 1.0999997, 23.699999)
+
+[node name="Environment" type="Node3D" parent="." unique_id=1058147154]
+
+[node name="overworld_baked" parent="Environment" unique_id=530027458 instance=ExtResource("13_kbdt0")]
+transform = Transform3D(-0.8660253, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660253, 0, 0, 0)

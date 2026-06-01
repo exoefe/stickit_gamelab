@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://56ayxmxllpil"]
+
+[ext_resource type="Script" uid="uid://cm2vwhxaotjrc" path="res://src/scripts/platform.gd" id="1_01bdc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dbro3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2lg1k"]
+
+[sub_resource type="Curve" id="Curve_evnwt"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1028939, 0.43982178), 0.0, 0.0, 0, 0, Vector2(0.5273312, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_edofq"]
+curve = SubResource("Curve_evnwt")
+
+[sub_resource type="Curve" id="Curve_01bdc"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25723472, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_evnwt"]
+curve = SubResource("Curve_01bdc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_edofq"]
+lifetime_randomness = 0.1
+emission_shape_offset = Vector3(0, 0.8, 0)
+emission_shape = 1
+emission_sphere_radius = 0.4
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, 4, 0)
+scale_min = 0.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_evnwt")
+color = Color(0.75686276, 0.75686276, 0.75686276, 1)
+alpha_curve = SubResource("CurveTexture_edofq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_01bdc"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_ep364"]
+material = SubResource("StandardMaterial3D_01bdc")
+radius = 0.3
+height = 0.6
+radial_segments = 8
+rings = 4
+
+[node name="SmallPlatform" type="AnimatableBody3D" unique_id=774508555 groups=["stick_interactable"]]
+script = ExtResource("1_01bdc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1867574008]
+shape = SubResource("BoxShape3D_dbro3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1791953921]
+mesh = SubResource("BoxMesh_2lg1k")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1793382042]
+amount = 12
+lifetime = 1.2
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_edofq")
+draw_pass_1 = SubResource("SphereMesh_ep364")
